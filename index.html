@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Generator</title>
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .main-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      width: 60%;
+      max-width: 800px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+    .main-title {
+      color: #4facfe;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .sub-heading {
+      color: #555;
+      font-size: 1.1em;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    .headings-container {
+      text-align: center;
+    }
+
+    .form-controls {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      width: calc(100% - 30px);
+      margin-bottom: 15px;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #4facfe;
+      box-shadow: 0 0 8px rgba(79, 172, 254, 0.3);
+    }
+
+    .image-generate-btn {
+      background-color: #00f2fe;
+      cursor: pointer;
+      color: #fff;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .image-generate-btn:hover {
+      background-color: #4facfe;
+    }
+
+    #imageContainerText {
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.2em;
+    }
+
+    .image-container {
+      margin-top: 30px;
+      display: none;
+      text-align: center;
+      width: 100%;
+    }
+
+    .my-generated-image {
+      width: 100%;
+      max-height: 450px;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    @media screen and (min-width: 280px) and (max-width: 920px) {
+      .container {
+        width: 95%;
+        padding: 20px;
+      }
+
+      .main-title {
+        font-size: 2em;
+      }
+
+      .my-generated-image {
+        max-height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="container">
+      <div class="headings-container">
+        <h1 class="main-title">AI Image Generator</h1>
+        <h5 class="sub-heading">Enter your prompt below to generate an image!</h5>
+      </div>
+
+      <div class="form-container">
+        <!-- ✅ FIX: moved id to the <form> -->
+        <form id="generate-image-form" class="my-form">
+          <input id="input-value" placeholder="Describe the image you want to create..." type="text"
+            class="form-input form-controls">
+          <button type="submit" class="image-generate-btn form-controls">
+            Generate Image
+          </button>
+        </form>
+      </div>
+
+      <div id="images-visible" class="image-container">
+        <p id="imageContainerText"></p>
+        <img id="generated-image" class="my-generated-image" src='' alt="AI Generated Image">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let generateImageForm = document.getElementById('generate-image-form');
+    let formInput = document.getElementById('input-value');
+    let imageContainerText = document.getElementById('imageContainerText');
+    let imageGenerated = document.getElementById('generated-image');
+    let imageContainer = document.getElementById('images-visible');
+
+    async function fetchImages(prompt) {
+      imageContainerText.innerText = "Generating image...";
+      imageContainer.style.display = "block";
+      imageGenerated.src = '';
+
+      try {
+        // --- Dummy API Simulation ---
+        let imageUrl;
+        const lowerCasePrompt = prompt.toLowerCase();
+
+        if (lowerCasePrompt.includes("rose") || lowerCasePrompt.includes("flower")) {
+          imageUrl = 'https://cdn.pixabay.com/photo/2018/04/09/17/14/rose-3304456_1280.jpg';
+        } else if (lowerCasePrompt.includes("cat")) {
+          imageUrl = 'https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.jpg';
+        } else if (lowerCasePrompt.includes("dog")) {
+          imageUrl = 'https://cdn.pixabay.com/photo/2016/12/13/05/15/puppy-1903313_1280.jpg';
+        } else if (lowerCasePrompt.includes("car")) {
+          imageUrl = 'https://cdn.pixabay.com/photo/2016/12/03/18/57/car-1880492_1280.jpg';
+        } else {
+          imageUrl = 'https://cdn.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg';
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 1500)); // simulate network delay
+
+        imageGenerated.src = imageUrl;
+        imageContainerText.innerText = "AI Image Generated:";
+      } catch (error) {
+        console.error("Error fetching image:", error);
+        imageContainerText.innerText = `Failed to generate image: ${error.message}. Please try again.`;
+        imageGenerated.src = '';
+      }
+    }
+
+    generateImageForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let enteredText = formInput.value;
+      if (enteredText.trim() !== "") {
+        fetchImages(enteredText);
+      } else {
+        imageContainerText.innerText =
+          "Input field cannot be empty! Please describe what you want to generate.";
+        imageContainer.style.display = "block";
+        imageGenerated.src = '';
+      }
+    });
+  </script>
+</body>
+
+</html>

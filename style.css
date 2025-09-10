@@ -1,0 +1,109 @@
+body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%); /* Blue gradient background */
+}
+
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; /* Ensure it takes full viewport height */
+}
+
+.container {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+    width: 60%;
+    max-width: 800px; /* Limit max width for better readability */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+.main-title {
+    color: #4facfe; /* Blue color for the main title */
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.sub-heading {
+    color: #555;
+    font-size: 1.1em;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.headings-container {
+    text-align: center;
+}
+
+.form-controls {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    width: calc(100% - 30px); /* Adjust width for padding */
+    margin-bottom: 15px;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #4facfe;
+    box-shadow: 0 0 8px rgba(79, 172, 254, 0.3);
+}
+
+.image-generate-btn {
+    background-color: #00f2fe; /* Cyan color for the button */
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.image-generate-btn:hover {
+    background-color: #4facfe; /* Darker blue on hover */
+}
+
+#imageContainerText {
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.image-container {
+    margin-top: 30px;
+    display: none;
+    text-align: center;
+    width: 100%;
+}
+
+.my-generated-image {
+    width: 100%;
+    max-height: 450px; /* Increased max height */
+    object-fit: contain; /* Ensure image fits without cropping */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@media screen and (min-width: 280px) and (max-width: 920px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .main-title {
+        font-size: 2em;
+    }
+
+    .my-generated-image {
+        max-height: 300px;
+    }
+}
